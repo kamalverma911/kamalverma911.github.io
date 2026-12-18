@@ -201,9 +201,11 @@ td b{display:block}td small{color:var(--mute)}td .tags{margin-top:8px}
 </style>
 <section class="band" id="work"><div class="in">
   <h2>Selected projects</h2>
-  <p class="lede">Eleven products across voice assistants, energy, enterprise, food ordering, events, media and fintech. Seven are showcased below; the full list is in the table after them.</p>
+  <p class="lede">Eleven products across voice assistants, energy, enterprise, food ordering, events, media and fintech. Seven are showcased below, along with a UI/UX design concept; the full list is in the table after them.</p>
   <h3 class="rowt" id="spot">Spotlight: built before the AI era</h3>
   <div class="feat" id="featSpot"></div>
+  <h3 class="rowt">UI/UX design</h3>
+  <div class="feat" id="featDesign"></div>
   <h3 class="rowt">Web apps</h3>
   <div class="feat" id="featWeb"></div>
   <h3 class="rowt">Mobile apps</h3>
@@ -310,6 +312,7 @@ td b{display:block}td small{color:var(--mute)}td .tags{margin-top:8px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=[
+ {id:'Tasko',name:'Tasko',org:'Design',client:'Concept project',type:'Mobile app UI/UX design · iOS',when:'2026',cat:['design'],stack:['UI/UX design','Design system','Prototyping','Motion design'],media:{src:'tasko.mp4',cap:'Tasko: app concept showreel'},did:'A concept for a calm task management app: a soft-UI design system, layered calendar and task sheets, a clickable prototype and motion specs for every interaction.'},
  {id:'Jarvis',name:'Jarvis',org:'Personal',client:'Built while at Mtechnovations',type:'Android app',when:'2014 – 2016',cat:['and'],stack:['Android','Java','Voice recognition','Voice commands','Android intents'],did:'Built a voice-controlled personal assistant for Android in 2014–2016, while at Mtechnovations, years before AI assistants went mainstream. Users speak a command like "Hey Jarvis, set an alarm for 5 AM" or "Hey Jarvis, call Ashish", and the app works out the intent and does it on the phone.'},
  {id:'CraveClean',name:'CraveClean Cafe',org:'Freelance',client:'CraveClean Cafe, Gurugram',type:'Website + Android admin app',when:'Live now',cat:['web','pay','and'],stack:['Cashfree','Supabase','SQL (PostgreSQL)','Android admin app','Real-time order alerts'],url:'https://craveclean.cafe/',did:'Added online payments through the Cashfree payment gateway and an SQL database on Supabase to the cafe\'s ordering website. Built an Android admin app that syncs with the website, shows full order details and alerts staff the moment a new order comes in.'},
  {id:'EPMS',name:'Energy Portfolio Management System',org:'Wudza',client:'Power Grid Corporation of India',type:'Web app',when:'2021 – now',cat:['web','ent'],stack:['React.js','Handsontable','React Data Grid','Highcharts'],media:{src:'epms.mp4',poster:'epms-poster.jpg',cap:'EPMS: day-ahead bidding workflow'},did:'Built a large energy portfolio management platform covering day-ahead bidding, demand forecasting and scheduling, with editable data grids and real-time Highcharts reports.'},
@@ -324,6 +327,7 @@ const P=[
 ];
 const ORG=[
  {k:'Personal',name:'Personal projects',role:'Built on my own',when:'2014 – 2016',yr:'2014',side:true,pts:[]},
+ {k:'Design',name:'Design concepts',role:'UI/UX and motion design',when:'2026',yr:'2026',side:true,pts:[]},
  {k:'Freelance',name:'Freelance projects',role:'Independent developer',when:'Alongside full-time work',yr:'now',side:true,pts:[]},
  {k:'Wudza',name:'Wudza Technologies',role:'Senior React Developer · Team lead',when:'Mar 2021 – Present',yr:'2021',hash:'a91f3c2',pts:['Lead a team of 6 building web and mobile apps with React.js, Next.js, React Native and TypeScript','Own frontend architecture, technical solutions, code quality and app modernisation','Turn requirements from stakeholders, product owners and designers into technical plans','Mentor the team and run code reviews']},
  {k:'Exikonnect',name:'Exikonnect Business Technologies',role:'Senior Mobile Application Developer',when:'Aug 2019 – Feb 2021',yr:'2019',hash:'7c04e1b',pts:['Architected and delivered the Exikonnect app in React Native','Added QR-based networking and Razorpay payments, which cut check-in time at events','Owned the release pipeline from development and QA to Play Store and App Store']},
@@ -331,13 +335,13 @@ const ORG=[
  {k:'Expletus',name:'Expletus Marketing',role:'Android Developer',when:'Jul 2016 – Jan 2018',yr:'2016',hash:'f25b6d4',pts:['Delivered 8+ Android apps on my own, with Facebook, Google and Twitter SDKs','Co-built an in-house ads SDK so the company controlled its own ad placements','Integrated the Paytm payment SDK with Retrofit and Volley']},
  {k:'Mtechnovations',name:'Mtechnovations',role:'Android Developer & Project Lead',when:'Nov 2014 – Jun 2016',yr:'2014',hash:'0b1c7aa',pts:['Led the mobile team across several client projects, from requirements to production','Designed SQLite schemas shared by the Android and web apps','Set coding standards that made code easier to maintain and cut bugs']}
 ];
-const CATS=[['all','All'],['web','Web apps'],['rn','React Native'],['and','Android'],['ent','Enterprise'],['pay','Payments & fintech']];
+const CATS=[['all','All'],['web','Web apps'],['rn','React Native'],['and','Android'],['ent','Enterprise'],['pay','Payments & fintech'],['design','UI/UX design']];
 const tags=a=>'<span class="tags">'+a.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</span>';
 
 const mediaHTML=p=>{const m=p.media;if(!m)return '';
   if(m.land)return '<button type="button" class="pv land" data-watch="'+p.id+'" aria-label="View '+esc(p.name)+' screenshot full size"><img src="'+m.imgs[0][0]+'" alt="'+esc(m.imgs[0][1])+'" loading="lazy"><span class="play">⤢ View full size</span></button>';
   if(m.imgs)return '<div class="shots'+(m.promo?' promo':'')+'" aria-label="'+esc(p.name)+' screens">'+m.imgs.map((im,i)=>'<button type="button" data-watch="'+p.id+'" data-i="'+i+'" aria-label="View screen: '+esc(im[1])+'"><img src="'+im[0]+'" alt="'+esc(im[1])+'" loading="lazy"></button>').join('')+'</div>';
-  const v='<video src="'+m.src+'" poster="'+m.poster+'" autoplay muted loop playsinline preload="metadata"></video>';
+  const v='<video src="'+m.src+'"'+(m.poster?' poster="'+m.poster+'"':'')+' autoplay muted loop playsinline preload="metadata"></video>';
   return '<button type="button" class="pv'+(m.port?' port':'')+'" data-watch="'+p.id+'" aria-label="Watch the '+esc(p.name)+' demo full screen">'+(m.port?'<span class="phone">'+v+'</span>':v)+'<span class="play">▶ Watch demo</span></button>'};
 const FT={
  EPMS:{t:'Energy Portfolio Management System (EPMS)',b:'A large-scale energy portfolio platform for Power Grid Corporation of India. It runs complex workflows like day-ahead bidding, demand forecasting and scheduling, with editable data grids and real-time Highcharts reports.'},
@@ -346,10 +350,11 @@ const FT={
  NiseeNews:{t:'NISEE News',b:'A full-featured news app with live feeds over REST APIs, category tabs, following, saved stories and a clean reading experience on Android and iOS.'},
  Jarvis:{wide:true,t:'Jarvis: my voice assistant, built before the AI era',b:'Back in 2014–2016, while I was at Mtechnovations and long before today\'s AI assistants, I built Jarvis: a personal assistant for Android that you control by voice. Say "Hey Jarvis, set an alarm for 5 AM" or "Hey Jarvis, call Ashish", and it recognises the speech, works out what you want and does it on the phone. Setting alarms, calling contacts and more, all from one spoken command.'},
  CraveClean:{wide:true,t:'CraveClean Cafe: online ordering + admin app',b:'A live ordering website for a pure-veg home kitchen in Gurugram. I added online payments through the Cashfree payment gateway and an SQL database on Supabase, and built an Android admin app that syncs with the website, shows every order in detail and alerts staff the moment a new order comes in.'},
+ Tasko:{wide:true,t:'Tasko: task management app concept',b:'A calm, minimal task manager for iOS, designed screen by screen: a blue calendar layer with Missed and Active task sheets stacked like cards, weekly insights, and a New Task sheet that grows out of the + button. It comes with a full design system (colour, type, spacing, components) and motion specs for every interaction. Concept project, December 2026.'},
  Noddycash:{t:'Noddycash',b:'A cashback and rewards app: users earn by trying offers, redeem as instant mobile recharges, and grow the network with referral codes.'}
 };
 const vizHTML=p=>{const m=p.media,id=p.id,nm=esc(p.name);
-  if(m.src){const v='<video src="'+m.src+'" poster="'+m.poster+'" autoplay muted loop playsinline preload="metadata"></video>';
+  if(m.src){const v='<video src="'+m.src+'"'+(m.poster?' poster="'+m.poster+'"':'')+' autoplay muted loop playsinline preload="metadata"></video>';
     return '<button type="button" class="viz vid'+(m.port?' phonev':'')+'" data-watch="'+id+'" aria-label="Watch the '+nm+' demo full screen">'+(m.port?'<span class="phone">'+v+'</span>':v)+'<span class="play">▶ Watch demo</span></button>'}
   if(m.land)return '<button type="button" class="viz vid" data-watch="'+id+'" aria-label="View '+nm+' screenshot full size"><img src="'+m.imgs[0][0]+'" alt="'+esc(m.imgs[0][1])+'"><span class="play">⤢ View full size</span></button>';
   return '<div class="viz phonev"><div class="trio'+(m.promo?' promo':'')+'">'+m.imgs.map((im,i)=>'<button type="button" data-watch="'+id+'" data-i="'+i+'" aria-label="View screen: '+esc(im[1])+'"><img src="'+im[0]+'" alt="'+esc(im[1])+'" loading="lazy"></button>').join('')+'</div><span class="play">▦ '+m.imgs.length+' screens</span></div>'};
@@ -358,6 +363,7 @@ const jarvisViz=()=>'<div class="viz jv" role="img" aria-label="Illustration of 
 const featCard=id=>{const p=P.find(x=>x.id===id),f=FT[id];
   return '<article class="card'+(f.wide?' wide':'')+(id==='Jarvis'?' spot':'')+'">'+(id==='Jarvis'?jarvisViz():p.media?vizHTML(p):siteViz(p))+'<div class="body">'+tags(p.stack)+'<h3>'+esc(f.t)+'</h3><div class="sub">'+esc(p.client)+' · '+esc(p.type)+' · '+esc(p.when)+'</div><p>'+esc(f.b)+'</p></div></article>'};
 document.getElementById('featSpot').innerHTML=featCard('Jarvis');
+document.getElementById('featDesign').innerHTML=featCard('Tasko');
 document.getElementById('featWeb').innerHTML=['EPMS','Realigno','CraveClean'].map(featCard).join('');
 document.getElementById('featMob').innerHTML=['Monoly','NiseeNews','Noddycash'].map(featCard).join('');
 const treeEl=document.getElementById('treeEl'),propsEl=document.getElementById('propsEl');
@@ -396,7 +402,7 @@ document.getElementById('pkgEl').innerHTML='{\n  <span class="n">"name"</span>: 
 const lb=document.getElementById('lb'),lbv=lb.querySelector('video'),lbt=lb.querySelector('b'),gal=lb.querySelector('.gal');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-watch]');if(!b)return;const p=P.find(x=>x.id===b.dataset.watch);if(!p||!p.media)return;const m=p.media;
   lb.classList.toggle('port',!!m.port);lb.classList.toggle('imgs',!!m.imgs);lb.classList.toggle('land',!!m.land);lb.classList.toggle('promo',!!m.promo);lb.classList.toggle('one',!!m.imgs&&m.imgs.length<2);lbt.textContent=m.cap;
-  if(m.imgs){gal.innerHTML=m.imgs.map(im=>'<img src="'+im[0]+'" alt="'+esc(im[1])+'">').join('');lbv.removeAttribute('src');}else{gal.innerHTML='';lbv.poster=m.poster;lbv.src=m.src;}
+  if(m.imgs){gal.innerHTML=m.imgs.map(im=>'<img src="'+im[0]+'" alt="'+esc(im[1])+'">').join('');lbv.removeAttribute('src');}else{gal.innerHTML='';lbv.poster=m.poster||'';lbv.src=m.src;}
   try{lb.showModal()}catch(_){lb.setAttribute('open','')}
   if(m.imgs){const t=gal.children[+(b.dataset.i||0)];if(t)setTimeout(()=>t.scrollIntoView({inline:'center',block:'nearest'}),30)}else lbv.play().catch(()=>{})});
 const step=d=>{const imgs=[...gal.children];if(!imgs.length)return;const c=gal.scrollLeft+gal.clientWidth/2;let i=imgs.findIndex(im=>im.offsetLeft+im.offsetWidth>c);if(i<0)i=imgs.length-1;const t=imgs[Math.max(0,Math.min(imgs.length-1,i+d))];gal.scrollTo({left:t.offsetLeft-(gal.clientWidth-t.offsetWidth)/2,behavior:'smooth'})};
